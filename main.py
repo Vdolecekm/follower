@@ -26,12 +26,12 @@ if __name__ == "__main__":
 
     try:
         x = get_yt_acc(username)
-        print((Fore.GREEN if "https://www.youtube.com" in x else Fore.RED) + x)
+        print((Fore.GREEN if "https://youtube.com" in x else Fore.RED) + x)
     except PlaywrightTimeoutError:
         print(Fore.YELLOW + "[-] Youtube request timed out!")
 
     try:
         x = get_tt_acc(username)
-        print((Fore.GREEN if "https://www.tiktok.com" in x else Fore.RED) + x)
+        print((Fore.GREEN if "https://tiktok.com" in x else Fore.RED) + x)
     except PlaywrightTimeoutError:
         print(Fore.YELLOW + "[-] TikTok request timed out!")
