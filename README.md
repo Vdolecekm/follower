@@ -26,6 +26,7 @@
 | YouTube | ✅ |
 | Instagram | ✅ |
 | TikTok | ✅ |
+| Facebook | ✅ |
 
 ## 📦 Installation
 

@@ -1,4 +1,4 @@
-from platforms import get_ig_acc, get_tt_acc, get_yt_acc
+from platforms import get_ig_acc, get_tt_acc, get_yt_acc, get_fb_acc
 from colorama import Fore, Style, init
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 import sys
