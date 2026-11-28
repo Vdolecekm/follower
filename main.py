@@ -37,7 +37,7 @@ if __name__ == "__main__":
         print(Fore.YELLOW + "[-] TikTok request timed out!")
 
     try:
-        x = get_tt_acc(username)
+        x = get_fb_acc(username)
         print((Fore.GREEN if "https://facebook.com" in x else Fore.RED) + x)
     except PlaywrightTimeoutError:
         print(Fore.YELLOW + "[-] Facebook request timed out!")
