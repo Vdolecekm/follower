@@ -14,6 +14,6 @@ def get_tt_acc(username):
         elif "Couldn't find this account" in text:
             result = "[-] TikTok was not found!"
         else:
-            result = f"[+] TikTok was found! -> https://tiktok.com/{username}"
+            result = f"[+] TikTok was found! -> https://tiktok.com/@{username}"
 
         return result
