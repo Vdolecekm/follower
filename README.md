@@ -27,6 +27,7 @@
 | Instagram | ✅ |
 | TikTok | ✅ |
 | Facebook | ✅ |
+| GitHub | ✅ |
 
 ## 📦 Installation
 
@@ -109,7 +110,9 @@ python main.py qzxwv91kd0
 │   ├── __init__.py
 │   ├── instagram.py
 │   ├── tiktok.py
-│   └── youtube.py
+│   ├── youtube.py
+│   ├── facebook.py
+│   └── github.py
 ├── requirements.txt
 └── README.md
 ```
@@ -126,4 +129,4 @@ This tool is intended for personal and educational use. Respect the terms of ser
 
 ## 🏷 Version
 
-**1.0.0** — Initial release: check a single username on YouTube, Instagram and TikTok.
+**1.0.0**
