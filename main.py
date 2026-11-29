@@ -1,4 +1,4 @@
-from platforms import get_ig_acc, get_tt_acc, get_yt_acc, get_fb_acc
+from platforms import get_ig_acc, get_tt_acc, get_yt_acc, get_fb_acc, get_gh_acc
 from colorama import Fore, Style, init
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 import sys
@@ -13,7 +13,7 @@ print(Fore.BLUE + r"""
  |_|      \___/  |_____| |_____|  \___/     \_/\_/    |_____| |_| \_ 
 """)
 
-print(Fore.BLUE + "═════════════════════════════════════\nAuthor: https://github.com/Vdolecekm \nVersion: 1.0.0 \n═════════════════════════════════════")
+print(Fore.BLUE + "═════════════════════════════════════\nAuthor: https://github.com/Vdolecekm \nVersion: 1.0.0 \n═════════════════════════════════════\n")
 
 if __name__ == "__main__":
     username = sys.argv[1]
@@ -41,3 +41,9 @@ if __name__ == "__main__":
         print((Fore.GREEN if "https://facebook.com" in x else Fore.RED) + x)
     except PlaywrightTimeoutError:
         print(Fore.YELLOW + "[-] Facebook request timed out!")
+
+    try:
+        x = get_gh_acc(username)
+        print((Fore.GREEN if "https://github.com" in x else Fore.RED) + x)
+    except PlaywrightTimeoutError:
+        print(Fore.YELLOW + "[-] GitHub request timed out!")
