@@ -2,6 +2,7 @@ from platforms import get_ig_acc, get_tt_acc, get_yt_acc, get_fb_acc, get_gh_acc
 from colorama import Fore, Style, init
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 import sys
+import argparse
 
 init(autoreset=True)
 
@@ -15,9 +16,15 @@ print(Fore.BLUE + r"""
 
 print(Fore.BLUE + "═════════════════════════════════════\nAuthor: https://github.com/Vdolecekm \nVersion: 1.0.0 \n═════════════════════════════════════\n")
 
-if __name__ == "__main__":
-    username = sys.argv[1]
 
+parser = argparse.ArgumentParser(description="Check usernames on social media.")
+group = parser.add_mutually_exclusive_group(required=True)
+group.add_argument("username", nargs="?", help="a single username to check")
+group.add_argument("-l", "--list", help="path to a text file with one username per line")
+args = parser.parse_args()
+
+
+def main_function(username):
     try:
         x = get_ig_acc(username)
         print((Fore.GREEN if "https://instagram.com" in x else Fore.RED) + x)
@@ -47,3 +54,19 @@ if __name__ == "__main__":
         print((Fore.GREEN if "https://github.com" in x else Fore.RED) + x)
     except PlaywrightTimeoutError:
         print(Fore.YELLOW + "[-] GitHub request timed out!")
+
+
+if __name__ == "__main__":
+
+    if args.list:
+        try:
+            with open(args.list) as f:
+                for line in f:
+                    s_username = line.strip()
+                    main_function(s_username)
+        except FileExistsError:
+            print("file doesnt exist")
+
+    else:
+        username = args.username
+        main_function(username)
