@@ -98,8 +98,7 @@ python main.py qzxwv91kd0
 | Symbol | Meaning |
 |:------:|---------|
 | `[+]` | The account exists |
-| `[-]` | The account was not found |
-| `unknown` | The site showed a login wall, cookie page, captcha or timed out, so the result can't be trusted |
+| `[-]` | The account was not found \ Timeout |
 
 ## 🗂 Project structure
 
