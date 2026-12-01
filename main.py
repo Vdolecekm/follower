@@ -28,33 +28,35 @@ def main_function(username, isList):
 
     if isList == True:
 
+        print(f"checking for {username} ->\n")
+
         try:
             x = get_ig_acc(username)
-            print((Fore.GREEN if "https://instagram.com" in x else Fore.RED) + f"checking for {username} - " + x)
+            print((Fore.GREEN if "https://instagram.com" in x else Fore.RED)+ x)
         except PlaywrightTimeoutError:
             print(Fore.YELLOW + "[-] Instagram request timed out!")
 
         try:
             x = get_yt_acc(username)
-            print((Fore.GREEN if "https://youtube.com" in x else Fore.RED) + f"checking for {username} - " + x)
+            print((Fore.GREEN if "https://youtube.com" in x else Fore.RED)+ x)
         except PlaywrightTimeoutError:
             print(Fore.YELLOW + "[-] Youtube request timed out!")
 
         try:
             x = get_tt_acc(username)
-            print((Fore.GREEN if "https://tiktok.com" in x else Fore.RED) + f"checking for {username} - " + x)
+            print((Fore.GREEN if "https://tiktok.com" in x else Fore.RED)+ x)
         except PlaywrightTimeoutError:
             print(Fore.YELLOW + "[-] TikTok request timed out!")
 
         try:
             x = get_fb_acc(username)
-            print((Fore.GREEN if "https://facebook.com" in x else Fore.RED) + f"checking for {username} - " + x)
+            print((Fore.GREEN if "https://facebook.com" in x else Fore.RED) + x)
         except PlaywrightTimeoutError:
             print(Fore.YELLOW + "[-] Facebook request timed out!")
 
         try:
             x = get_gh_acc(username)
-            print((Fore.GREEN if "https://github.com" in x else Fore.RED) + f"checking for {username} - " + x)
+            print((Fore.GREEN if "https://github.com" in x else Fore.RED)+ x +"\n")
         except PlaywrightTimeoutError:
             print(Fore.YELLOW + "[-] GitHub request timed out!")
     
@@ -62,7 +64,7 @@ def main_function(username, isList):
 
         try:
             x = get_ig_acc(username)
-            print((Fore.GREEN if "https://instagram.com" in x else Fore.RED) + f"checking for {username}" + x)
+            print((Fore.GREEN if "https://instagram.com" in x else Fore.RED) + x)
         except PlaywrightTimeoutError:
             print(Fore.YELLOW + "[-] Instagram request timed out!")
 
