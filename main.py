@@ -24,49 +24,86 @@ group.add_argument("-l", "--list", help="path to a text file with one username p
 args = parser.parse_args()
 
 
-def main_function(username):
-    try:
-        x = get_ig_acc(username)
-        print((Fore.GREEN if "https://instagram.com" in x else Fore.RED) + x)
-    except PlaywrightTimeoutError:
-        print(Fore.YELLOW + "[-] Instagram request timed out!")
+def main_function(username, isList):
 
-    try:
-        x = get_yt_acc(username)
-        print((Fore.GREEN if "https://youtube.com" in x else Fore.RED) + x)
-    except PlaywrightTimeoutError:
-        print(Fore.YELLOW + "[-] Youtube request timed out!")
+    if isList == True:
 
-    try:
-        x = get_tt_acc(username)
-        print((Fore.GREEN if "https://tiktok.com" in x else Fore.RED) + x)
-    except PlaywrightTimeoutError:
-        print(Fore.YELLOW + "[-] TikTok request timed out!")
+        try:
+            x = get_ig_acc(username)
+            print((Fore.GREEN if "https://instagram.com" in x else Fore.RED) + f"checking for {username} - " + x)
+        except PlaywrightTimeoutError:
+            print(Fore.YELLOW + "[-] Instagram request timed out!")
 
-    try:
-        x = get_fb_acc(username)
-        print((Fore.GREEN if "https://facebook.com" in x else Fore.RED) + x)
-    except PlaywrightTimeoutError:
-        print(Fore.YELLOW + "[-] Facebook request timed out!")
+        try:
+            x = get_yt_acc(username)
+            print((Fore.GREEN if "https://youtube.com" in x else Fore.RED) + f"checking for {username} - " + x)
+        except PlaywrightTimeoutError:
+            print(Fore.YELLOW + "[-] Youtube request timed out!")
 
-    try:
-        x = get_gh_acc(username)
-        print((Fore.GREEN if "https://github.com" in x else Fore.RED) + x)
-    except PlaywrightTimeoutError:
-        print(Fore.YELLOW + "[-] GitHub request timed out!")
+        try:
+            x = get_tt_acc(username)
+            print((Fore.GREEN if "https://tiktok.com" in x else Fore.RED) + f"checking for {username} - " + x)
+        except PlaywrightTimeoutError:
+            print(Fore.YELLOW + "[-] TikTok request timed out!")
 
+        try:
+            x = get_fb_acc(username)
+            print((Fore.GREEN if "https://facebook.com" in x else Fore.RED) + f"checking for {username} - " + x)
+        except PlaywrightTimeoutError:
+            print(Fore.YELLOW + "[-] Facebook request timed out!")
+
+        try:
+            x = get_gh_acc(username)
+            print((Fore.GREEN if "https://github.com" in x else Fore.RED) + f"checking for {username} - " + x)
+        except PlaywrightTimeoutError:
+            print(Fore.YELLOW + "[-] GitHub request timed out!")
+    
+    else:
+
+        try:
+            x = get_ig_acc(username)
+            print((Fore.GREEN if "https://instagram.com" in x else Fore.RED) + f"checking for {username}" + x)
+        except PlaywrightTimeoutError:
+            print(Fore.YELLOW + "[-] Instagram request timed out!")
+
+        try:
+            x = get_yt_acc(username)
+            print((Fore.GREEN if "https://youtube.com" in x else Fore.RED) + x)
+        except PlaywrightTimeoutError:
+            print(Fore.YELLOW + "[-] Youtube request timed out!")
+
+        try:
+            x = get_tt_acc(username)
+            print((Fore.GREEN if "https://tiktok.com" in x else Fore.RED) + x)
+        except PlaywrightTimeoutError:
+            print(Fore.YELLOW + "[-] TikTok request timed out!")
+
+        try:
+            x = get_fb_acc(username)
+            print((Fore.GREEN if "https://facebook.com" in x else Fore.RED) + x)
+        except PlaywrightTimeoutError:
+            print(Fore.YELLOW + "[-] Facebook request timed out!")
+
+        try:
+            x = get_gh_acc(username)
+            print((Fore.GREEN if "https://github.com" in x else Fore.RED) + x)
+        except PlaywrightTimeoutError:
+            print(Fore.YELLOW + "[-] GitHub request timed out!")
 
 if __name__ == "__main__":
 
+    isList = False
+
     if args.list:
+        isList = True
         try:
             with open(args.list) as f:
                 for line in f:
                     s_username = line.strip()
-                    main_function(s_username)
+                    main_function(s_username, isList)
         except FileExistsError:
             print("file doesnt exist")
 
     else:
         username = args.username
-        main_function(username)
+        main_function(username, isList)
